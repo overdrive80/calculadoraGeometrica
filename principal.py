@@ -5,7 +5,7 @@
 # Los cálculos se realizan en el módulo areas_geometricas.
 # ----------------------------------------------------------
 
-import areas_geometricas  # Importamos nuestro módulo propio.
+import areas_geometricas as ag  # Importamos nuestro módulo propio.
 
 
 def mostrar_menu():
@@ -14,7 +14,7 @@ def mostrar_menu():
     print("1. Calcular área de un rectángulo")
     print("2. Calcular área de un cuadrado")
     print("3. Calcular área de un círculo")
-    print("0. Salir")
+    print("0. Salir\n")
 
 
 def main():
@@ -25,35 +25,68 @@ def main():
         mostrar_menu()
 
         # input() obtiene texto; int() lo convierte a entero.
-        opcion = int(input("Selecciona una opción: "))
+        try:
+            opcion = int(input("Selecciona una opción: "))
+        except ValueError:
+            print("Error: debes introducir un número entero.")
+            continue  # Vuelve al inicio del bucle while.
 
         if opcion == 1:
             # Solicitamos las dos dimensiones del rectángulo.
-            base = float(input("Introduce la base: "))
-            altura = float(input("Introduce la altura: "))
-
-            resultado = areas_geometricas.area_rectangulo(base, altura)
-            print(f"El área del rectángulo es: {resultado:.2f}")
+            try:
+                base = float(input("Introduce la base: "))
+                altura = float(input("Introduce la altura: "))
+                print()
+            except ValueError:
+                print("Error: debes introducir valores numéricos.")
+            # Si no hay error
+            else:
+                # Realizamos el calculo del área y mostramos el resultado.
+                try:
+                    resultado = ag.area_rectangulo(base, altura)
+                except (TypeError, ValueError) as e:
+                    print(f"Error: {e}")
+                else:
+                    print(f"El área del rectángulo es: {resultado:.2f}")
 
         elif opcion == 2:
             # Para el cuadrado solo necesitamos conocer el lado.
-            lado = float(input("Introduce el lado: "))
-
-            resultado = areas_geometricas.area_cuadrado(lado)
-            print(f"El área del cuadrado es: {resultado:.2f}")
+            try:
+                lado = float(input("Introduce el lado: "))
+                print()
+            except ValueError:
+                print("Error: debes introducir valores numéricos.")
+            else:
+                # Calculo si todo fue bien
+                try:
+                    resultado = ag.area_cuadrado(lado)
+                except (TypeError, ValueError) as e:
+                    print(f"Error: {e}")
+                else:
+                    print(f"El área del cuadrado es: {resultado:.2f}")
 
         elif opcion == 3:
             # Para el círculo solicitamos el radio.
-            radio = float(input("Introduce el radio: "))
-
-            resultado = areas_geometricas.area_circulo(radio)
-            print(f"El área del círculo es: {resultado:.2f}")
+            try:
+                radio = float(input("Introduce el radio: "))
+                print()
+            except ValueError:
+                print("Error: debes introducir valores numéricos.")
+            else:
+                try:
+                    resultado = ag.area_circulo(radio)
+                except (TypeError, ValueError) as e:
+                    print(f"Error: {e}")
+                else:
+                    print(f"El área del círculo es: {resultado:.2f}")
 
         elif opcion == 0:
+            print()
             print("Gracias por utilizar la calculadora. ¡Hasta pronto!")
             break  # Finaliza el bucle while.
 
         else:
+            print()
             print("Opción no reconocida. Selecciona 0, 1, 2 o 3.")
 
 
@@ -62,9 +95,3 @@ def main():
 # Si se importa desde otro archivo, main() no se ejecuta solo.
 if __name__ == "__main__":
     main()
-
-
-# IMPORTANTE: esta versión todavía no utiliza try/except.
-# Una entrada no numérica provocará un error de conversión.
-# La validación de entradas y las excepciones se añadirán
-# en una versión posterior del proyecto.
