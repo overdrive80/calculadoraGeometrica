@@ -10,27 +10,27 @@ import math  # Módulo estándar: permite utilizar math.pi.
 
 def area_rectangulo(base, altura):
     """Devuelve el área de un rectángulo."""
-    validarMedida(base)
-    validarMedida(altura)
+    validar_medida(base, "la base")
+    validar_medida(altura, "la altura")
 
     return base * altura
 
 
 def area_cuadrado(lado):
     """Devuelve el área de un cuadrado."""
-    validarMedida(lado)
+    validar_medida(lado, "el lado")
 
     return lado * lado
 
 
 def area_circulo(radio):
     """Devuelve el área de un círculo."""
-    validarMedida(radio)
+    validar_medida(radio, "el radio")
 
     return math.pi * radio**2
 
 
-def validarMedida(valor):
+def validar_medida(valor, nombre="La medida"):
 
     # 1. Comprobar tipo de dato
     if not isinstance(valor, (int, float)):
@@ -38,4 +38,4 @@ def validarMedida(valor):
 
     # 2. Validacion de dato
     if valor <= 0:
-        raise ValueError("No puede ser una medida cero o negativa")
+        raise ValueError(f"{nombre} debe ser mayor que cero.")
