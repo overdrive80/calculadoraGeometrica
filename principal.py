@@ -38,6 +38,7 @@ def main():
                 altura = float(input("Introduce la altura: "))
                 print()
             except ValueError:
+                print()
                 print("Error: debes introducir valores numéricos.")
             # Si no hay error
             else:
@@ -55,6 +56,7 @@ def main():
                 lado = float(input("Introduce el lado: "))
                 print()
             except ValueError:
+                print()
                 print("Error: debes introducir valores numéricos.")
             else:
                 # Calculo si todo fue bien
@@ -71,6 +73,7 @@ def main():
                 radio = float(input("Introduce el radio: "))
                 print()
             except ValueError:
+                print()
                 print("Error: debes introducir valores numéricos.")
             else:
                 try:
